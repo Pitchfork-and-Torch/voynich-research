@@ -4,7 +4,7 @@
 **Date:** 15 Aug 2026 (ET)
 **Status:** SUPERSEDED GAUNTLET CYCLE 1. Herbal-A only (Currier A + Davis Scribe 1). Plant labels vs paragraph tokens on f1r-f8v. **FAIL.** **No verified full translation of Beinecke MS 408 exists.** Nothing below is a decipherment. Every gloss is marked **HYPOTHESIS**. No plant is identified. No language is identified. EVA letters are not phonemes. Do not grind `keerodal`. Do not open balneo. Do not chase `keeodal`, f41r, f111v, or ZL-only f2r `ytoail`.
 
-Stats and extract were already on disk. They were not re-downloaded. This note recounts the key figures against `https://voynich.nu/data/ (IT2a-n.txt / ZL3b-n.txt)` (running text) and `https://voynich.nu/data/ (IT2a-n.txt / ZL3b-n.txt)` (control). Raw loci: `(local stats extract, not published)`. Computed stats: `(local stats extract, not published)`.
+Stats and extract were already on disk. They were not re-downloaded. This note recounts the key figures against https://voynich.nu/data/IT2a-n.txt (running text) and https://voynich.nu/data/ZL3b-n.txt (control). Raw loci: `(local stats extract, not published)`. Computed stats: `(local stats extract, not published)`.
 
 ---
 
@@ -220,7 +220,7 @@ Pre-stated: if FAIL, STOP. Do not open f9r-f16v. Do not open balneo. Do not grin
 
 For the record only (not a next step): f9r-f16v are still `$L=A` / `$H=1` where those pages exist (f12r / f12v are absent from IT). Every one of those pages is also IT L=0. Continuing the unused Herbal-A slice would not create a label inventory. The FAIL already forbids it.
 
-**Steward copy: NO.** Rule: YES only if the split LOCKS (=PASS) or a held constraint BREAKS. Neither happened.
+**Status copy: no.** A copy is warranted only if the split locks (PASS) or a held constraint breaks. Neither happened.
 
 ---
 
