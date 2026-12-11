@@ -1,8 +1,8 @@
-# Voynich Cook - Steward-keep rollup, passes 1-7 (not a translation)
+# Voynich rollup of passes 1-7 (not a translation)
 
 **For:** Pitchfork-and-Torch
 **Date:** 14 Aug 2026 (ET)
-**Status:** constrained rollup of seven working notes. **No verified full translation of Beinecke MS 408 exists.** Nothing below is a decipherment. Every gloss is marked **HYPOTHESIS**. No plant is identified. No language is identified. EVA letters are not phonemes. This file is a lab notebook Steward can keep, not a crib and published as lab notes, not a decipherment claim.
+**Status:** constrained rollup of seven working notes. **No verified full translation of Beinecke MS 408 exists.** Nothing below is a decipherment. Every gloss is marked **HYPOTHESIS**. No plant is identified. No language is identified. EVA letters are not phonemes. This file is a lab notebook, not a crib. It is published as lab notes, not a decipherment claim.
 
 This note does not start a new folio. The IT herbal `@Lp` inventory is exhausted. The unique-name leftover is one token, already scored. Next is idle.
 
@@ -24,7 +24,7 @@ Primary text used across the series:
 | Label-behaviour background | Rene Zandbergen, "Some special properties of labels in the Voynich MS", https://voynich.nu/extra/labels.html (update 2025-08-23) |
 | Manuscript | Yale, Beinecke Rare Book & Manuscript Library, MS 408 |
 | Pass notes | `notes/pass-1.md` ... `notes/pass-7-f41v.md` |
-| Steward briefs | `(internal steward brief, omitted)` ... `(internal steward brief, omitted)` |
+| Other briefs | not included in this repository |
 | Stats / extracts | `(local stats extract, not published)`, `*-extract.txt` |
 
 ZL is the **control**, not the running text.
@@ -33,7 +33,7 @@ ZL is the **control**, not the running text.
 
 ---
 
-## 2. Method Steward must keep
+## 2. Method
 
 Tokenisation (IVTFF 2.0), **passes 2-7 verified parse** - this is the series default:
 
@@ -211,13 +211,13 @@ Do **not** chase `keeodal`, f41r, f111v, or ZL-only f2r `ytoail`. That is how th
 
 The IT herbal `@Lp` inventory is scored. The unique-name leftover is one unproven token (`keerodal`), already on f41v, with an uncertain vowel and an uncertain "label?" hedge. That is not a licence to open another herbal page and fish for lookalikes.
 
-f2v (herbal-A ol/or control) is **not** named as a required leftover. Pass 1 already used it as a negative control; pass 7 already recorded this parse's check (P=61, L=0, `ol` 0 / `or` 0, `daiin`/`chol`/`chor` fire). It cannot grow the name-candidate list. Re-opening it would be a control re-score, not a leftover the rollup requires. Steward's default after this rollup is stop-and-idle.
+f2v (herbal-A ol/or control) is **not** named as a required leftover. Pass 1 already used it as a negative control; pass 7 already recorded this parse's check (P=61, L=0, `ol` 0 / `or` 0, `daiin`/`chol`/`chor` fire). It cannot grow the name-candidate list. Re-opening it would be a control re-score, not a leftover the rollup requires. The default after this rollup is stop-and-idle.
 
 **Not next:** f41r, f111v, f88r, another quire-19 pharma page, a `keeodal` hunt, ZL-only f2r `ytoail`, or any twin-token fishing trip.
 
 ---
 
-## 9. Bottom line Steward can keep
+## 9. Bottom line
 
 Seven pages. No translation. No plant ID. No language ID.
 

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from line_position_null import page_permutation, read_loci
+from line_position_null import analyse, page_permutation, read_loci
 
 
 class TestReadLociGuards(unittest.TestCase):
@@ -43,6 +43,54 @@ class TestPagePermutationGuards(unittest.TestCase):
         self.assertEqual(out["n_L"], 0)
         self.assertIsNone(out["obs_rate"])
         self.assertEqual(out.get("error"), "empty_L")
+
+
+class TestAnalyseEmptyGuards(unittest.TestCase):
+    def test_comment_only_file_does_not_crash(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "empty.txt"
+            path.write_text("# comment\n", encoding="latin-1")
+            res = analyse(str(path))
+        self.assertEqual(res["sanity"]["P_tokens"], 0)
+        self.assertEqual(res["sanity"]["L_tokens"], 0)
+        self.assertIsNone(res["length_matched"]["qo"]["L_obs_rate"])
+        self.assertIsNone(res["page_matched"]["expectations"]["qo"]["L_obs_rate"])
+        self.assertEqual(res["permutation"]["qo"]["vs_line_initial_P"]["error"], "empty_L")
+
+    def test_labels_without_paragraph_text_do_not_crash(self) -> None:
+        raw = "<f1r>      <! $L=A>\n<f1r.1,@Lp>       keerodal\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "labels.txt"
+            path.write_text(raw, encoding="latin-1")
+            res = analyse(str(path))
+        self.assertEqual(res["sanity"]["P_tokens"], 0)
+        self.assertEqual(res["sanity"]["L_tokens"], 1)
+        self.assertEqual(res["length_matched"]["qo"]["L_obs_rate"], 0.0)
+        self.assertIsNone(res["page_matched"]["expectations"]["ok"]["L_obs_rate"])
+
+    def test_small_page_still_scores_label_rate(self) -> None:
+        import line_position_null as mod
+
+        raw = (
+            "<f1r>      <! $L=A>\n"
+            "<f1r.1,@P0>       qoalpha.okbeta\n"
+            "<f1r.2,@Lp>       oklabel\n"
+        )
+        old = mod.N_PERM
+        mod.N_PERM = 20
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "both.txt"
+                path.write_text(raw, encoding="latin-1")
+                res = analyse(str(path))
+        finally:
+            mod.N_PERM = old
+        self.assertEqual(res["sanity"]["P_tokens"], 2)
+        self.assertEqual(res["sanity"]["L_tokens"], 1)
+        self.assertEqual(res["corpus"]["L"]["ok"]["rate"], 1.0)
+        self.assertEqual(res["page_matched"]["expectations"]["ok"]["L_obs_rate"], 1.0)
+        self.assertEqual(res["length_matched"]["ok"]["L_obs_rate"], 1.0)
+        self.assertNotIn("error", res["permutation"]["ok"]["vs_line_initial_P"])
 
 
 if __name__ == "__main__":

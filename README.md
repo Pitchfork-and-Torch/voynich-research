@@ -9,6 +9,8 @@ is identified.
 
 Public product of Pitchfork-and-Torch. License: MIT.
 
+Home: https://github.com/Pitchfork-and-Torch/voynich-research
+
 ## Last status (2026-09-17 ET)
 
 - Gauntlet 3: label prefix register vs label-only-page null. **NULL** for the
@@ -51,10 +53,36 @@ Next is idle. Do not open a new folio unless a new gate is named.
 | [notes/gauntlet-2-line-position-null.md](notes/gauntlet-2-line-position-null.md) | Label register vs line-position null: NULL |
 | [notes/gauntlet-3-label-only-page-null.md](notes/gauntlet-3-label-only-page-null.md) | Label register vs label-only-page null: NULL |
 
+## Install
+
+The notes are Markdown. The scorers need Python 3 and [numpy](https://numpy.org/) (1.17 or newer).
+
+```
+python -m pip install -r requirements.txt
+```
+
+## Usage
+
+Parser checks do not download a transcription:
+
+```
+python scripts/test_parser_guards.py
+```
+
+The scorers read the two public IVTFF files named under Method. Those files are not stored in this repository.
+
+```
+python scripts/line_position_null.py IT2a-n.txt ZL3b-n.txt
+python scripts/label_only_page_null.py IT2a-n.txt ZL3b-n.txt
+```
+
+Each scorer prints JSON to standard output. The line-position scorer prints null rates for comparisons with nothing to match, instead of raising `ZeroDivisionError`.
+
 ## Scripts
 
 | File | What it is |
 |---|---|
+| [scripts/test_parser_guards.py](scripts/test_parser_guards.py) | Parser checks. No transcription download. Needs `numpy`. |
 | [scripts/line_position_null.py](scripts/line_position_null.py) | Gauntlet 2 scorer. Takes the two public IVTFF files as arguments, prints JSON. Needs `numpy`. |
 | [scripts/label_only_page_null.py](scripts/label_only_page_null.py) | Gauntlet 3 scorer. Label-only vs page-matched split; prints JSON. Needs `numpy`. |
 
@@ -87,7 +115,7 @@ Pass 1 used a different parse (`<->` stripped). Prefer passes 2-8 for counts.
 - Plant identifications
 - Copyrighted monographs
 - The raw IT/ZL transcription files (cite voynich.nu; do not republish)
-- Liber Primus / Cicada material (that is a different desk)
+- Liber Primus / Cicada material (that work is a different project)
 
 ## License
 

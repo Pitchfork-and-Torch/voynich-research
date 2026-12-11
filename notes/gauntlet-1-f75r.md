@@ -252,7 +252,7 @@ No ZL disagreement creates a `qo-` label. No ZL disagreement creates an `L` locu
 
 **Still dead (not revived):** three-name titles; visual twins as lexical matches; species readings of `otoldy` / `oky` / `okary` / `okam` / `otal`; `keerodal` grind; plant ID; language ID; EVA-as-phonemes; paint letters as EVA (none here).
 
-**No new type-word family locked.** Steward does **not** need a break/lock copy. The brief is written for the cycle record only.
+**No new type-word family locked.** No separate status note is required. This file is the cycle record.
 
 ---
 
@@ -275,6 +275,6 @@ One balneo page. No translation. No plant ID. No language ID. No labels.
 Paths:
 
 - Notes: `notes/gauntlet-1-f75r.md`
-- Steward brief: `(internal steward brief, omitted)`
+- Extra brief: not included in this repository
 - Extract: `(local stats extract, not published)`
 - Stats: `(local stats extract, not published)`

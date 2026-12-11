@@ -20,6 +20,8 @@ Tokenisation is the series default (passes 2-8):
     {..} ligature braces expand to their contents.
 
 Output is JSON on stdout. Nothing here is a reading of any token.
+Comparisons with nothing to match print null rates instead of raising
+ZeroDivisionError.
 """
 import json
 import math
@@ -38,44 +40,45 @@ N_PERM = 100000
 # parsing
 # ----------------------------------------------------------------------------
 def read_loci(path, zl=False):
-    """Yield dicts: page, locus, locator, ltype, header, tokens, para_start."""
+    """Return dicts: page, locus, locator, ltype, header, tokens, para_start."""
     page, hdr = None, {}
     out = []
-    for raw in open(path, encoding="latin-1"):
-        line = raw.rstrip("\n")
-        if not line or line.startswith("#"):
-            continue
-        if line.startswith("/"):
-            # Orphan continuations (before any locus) used to IndexError on out[-1].
-            if out:
-                out[-1]["raw"] += line[1:]
-            continue
-        head, _, rest = line.partition(">")
-        head = head + ">"
-        m = re.match(r"<(f[^,>]+)>$", head)
-        if m:
-            page = m.group(1)
-            hm = re.search(r"<!\s*([^>]*)>", rest)
-            hdr = {}
-            if hm:
-                for kv in hm.group(1).split():
-                    if "=" in kv:
-                        k, v = kv.split("=", 1)
-                        hdr[k.lstrip("$")] = v
-            continue
-        m = re.match(r"<([^,>]+),(.)(..)>$", head)
-        if not m:
-            continue
-        out.append(
-            {
-                "page": page,
-                "locus": m.group(1),
-                "locator": m.group(2),
-                "ltype": m.group(3),
-                "hdr": dict(hdr),
-                "raw": rest.strip(),
-            }
-        )
+    with open(path, encoding="latin-1") as handle:
+        for raw in handle:
+            line = raw.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            if line.startswith("/"):
+                # Orphan continuations (before any locus) used to IndexError on out[-1].
+                if out:
+                    out[-1]["raw"] += line[1:]
+                continue
+            head, _, rest = line.partition(">")
+            head = head + ">"
+            m = re.match(r"<(f[^,>]+)>$", head)
+            if m:
+                page = m.group(1)
+                hm = re.search(r"<!\s*([^>]*)>", rest)
+                hdr = {}
+                if hm:
+                    for kv in hm.group(1).split():
+                        if "=" in kv:
+                            k, v = kv.split("=", 1)
+                            hdr[k.lstrip("$")] = v
+                continue
+            m = re.match(r"<([^,>]+),(.)(..)>$", head)
+            if not m:
+                continue
+            out.append(
+                {
+                    "page": page,
+                    "locus": m.group(1),
+                    "locator": m.group(2),
+                    "ltype": m.group(3),
+                    "hdr": dict(hdr),
+                    "raw": rest.strip(),
+                }
+            )
     for loc in out:
         raw = loc["raw"]
         loc["para_start"] = "<%>" in raw
@@ -355,12 +358,15 @@ def analyse(path, zl=False, label=""):
         "P_not_initial_same_pages": prefix_block([t for pg in label_pages for t in pool_noninit.get(pg, [])]),
     }
     exp = {}
+    matched_toks = [r["tok"] for r in L_matched]
     for pfx in ("qo", "ok", "ot"):
         e_all = page_matched_expectation(L_matched, pool_all, pfx)
         e_init = page_matched_expectation(L_matched, pool_init, pfx)
         e_non = page_matched_expectation(L_matched, pool_noninit, pfx)
+        k_obs, n_obs = rate(matched_toks, pfx)
+        # No page-matched labels: do not divide by zero. Same idea as empty_L.
         exp[pfx] = {
-            "L_obs_rate": round(rate([r["tok"] for r in L_matched], pfx)[0] / len(L_matched), 4),
+            "L_obs_rate": round(k_obs / n_obs, 4) if n_obs else None,
             "exp_if_random_P_same_page": e_all[0],
             "exp_if_random_line_initial_P_same_page": e_init[0],
             "exp_if_random_non_initial_P_same_page": e_non[0],
@@ -388,8 +394,9 @@ def analyse(path, zl=False, label=""):
     p_init_tokens = [r["tok"] for r in P if r["pos"] in ("initial", "sole")]
     lm = {}
     for pfx in ("qo", "ok", "ot"):
+        k_obs, n_obs = rate(ltok, pfx)
         lm[pfx] = {
-            "L_obs_rate": round(rate(ltok, pfx)[0] / len(ltok), 4),
+            "L_obs_rate": round(k_obs / n_obs, 4) if n_obs else None,
             "exp_length_matched_all_P": length_matched_expectation(ltok, ptok, pfx)[0],
             "exp_length_matched_line_initial_P": length_matched_expectation(ltok, p_init_tokens, pfx)[0],
         }

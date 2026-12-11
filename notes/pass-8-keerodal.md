@@ -93,7 +93,7 @@ writing.html and the quire-6 page already hedge this locus ("uncertain" / "label
 
 The head is unique. There is no second `keer-` word in IT or in ZL under this parse.
 
-`kee-` (wider, uniqueness proof only, **not a ticket**): 201 tokens / 46 types in IT, almost all P (`keedy` 53, `keey` 44, ...). The **only** `kee-` type that is a label is `keerodal` itself. Nearest neighbour `keeodal` is P=2, L=0 (f67r1.2, f111r.33) - recorded as a count, **not opened**, not merged.
+`kee-` (wider, uniqueness proof only, **not a follow-up**): 201 tokens / 46 types in IT, almost all P (`keedy` 53, `keey` 44, ...). The **only** `kee-` type that is a label is `keerodal` itself. Nearest neighbour `keeodal` is P=2, L=0 (f67r1.2, f111r.33) - recorded as a count, **not opened**, not merged.
 
 `ke-` on labels: **2** tokens (`keerodal` `@Lp`; `ker` `@Lc` on f102v1, with `ron??`). `ke-` is *rarer* on L (0.19%) than on P (1.02%). `keerodal` is not a typical label prefix.
 
@@ -134,7 +134,7 @@ IT herbal `@Lp` inventory this parse: **2 loci, 4 tokens / 4 types**. Compared s
 
 `keerodal` is the longest IT `Lp`, the only `ke-` / `keer-` `Lp`, the only `-odal` `Lp`, and the only P=0 L=1 leftover. It does **not** wear the corpus label classifier (`ok-`/`ot-` = 33.0% of all L; 1/4 of `Lp`, and that one is `otaim`). `qo-` = 0 on all `Lf`/`Lc`/`Lp`, including this token.
 
-ZL `Lp` control inventory (not IT leftovers; **not tickets**): first-alt `keeredal` (this locus), `otaimdam`+`alam` (f65r join), and ZL-only `ytoail` on f2r. IT does not mark f2r as L. `ytoail` is not promoted.
+ZL `Lp` control inventory (not IT leftovers; **not follow-ups**): first-alt `keeredal` (this locus), `otaimdam`+`alam` (f65r join), and ZL-only `ytoail` on f2r. IT does not mark f2r as L. `ytoail` is not promoted.
 
 ---
 
@@ -185,7 +185,7 @@ ZL control curve: 1,140 L / 868 types; P=0 L=1 = 483 types. Same shape (hapax-he
 
 ---
 
-## 8. Hypothesis (no gloss beyond the ticket)
+## 8. Hypothesis (no gloss beyond this pass)
 
 **HYPOTHESIS:** `keerodal` is a unique herbal `@Lp` hapax, name-*shaped*, unproven.
 
@@ -203,7 +203,7 @@ Allowed, and no further:
 - A language identification.
 - EVA letters as phonemes (`keerodal` != a pronounced word; `dal` != Latin *dal*; `keer` != any Germanic / Arabic / Nahuatl stem).
 - A translation of the caption or of the paragraph under it.
-- Promoting `keeredal`, `keeodal`, `ytodal`, `okeeodal`, `odal`, `ker`, or ZL-only `ytoail` to a second name or a next ticket.
+- Promoting `keeredal`, `keeodal`, `ytodal`, `okeeodal`, `odal`, `ker`, or ZL-only `ytoail` to a second name or a next pass.
 - A public post.
 
 **Strongest claim this pass will defend:**
@@ -217,7 +217,7 @@ The leftover unique herbal whole-plant label in IT is still unique under a whole
 
 Do not name another folio. The IT herbal `@Lp` inventory was already exhausted in pass 7. This pass re-counted the leftover token from the whole corpus and did not grow the list. A one-token unproven hapax, with an uncertain vowel and an uncertain "is this a label?" hedge, is not a licence to fish.
 
-**Not next (banned this ticket, still banned):** `keeodal`, f41r, f111v, f2v, ZL-only f2r `ytoail`.
+**Not next (still banned):** `keeodal`, f41r, f111v, f2v, ZL-only f2r `ytoail`.
 
 ---
 
